@@ -1,4 +1,0 @@
-Aman,85
-Riya,92
-Karan,78
-2,2

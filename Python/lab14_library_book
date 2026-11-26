@@ -1,0 +1,82 @@
+
+books = [
+    ("Python Crash Course", "Eric Matthes", "2019", "Programming"),
+    ("Automate the Boring Stuff", "Al Sweigart", "2020", "Programming"),
+    ("Artificial Intelligence: A Modern Approach", "Stuart Russell", "2021", "AI"),
+    ("Clean Code", "Robert C. Martin", "2008", "Software Engineering")
+]
+
+library_categories = {book[3] for book in books}
+
+student_wishlist = {"AI", "Cloud Computing", "Robotics", "Cybersecurity"}
+
+print("=" * 48)
+print("        LIBRARY BOOK & CATEGORY MANAGER")
+print("=" * 48)
+
+while True:
+    print("\nSelect an operation:")
+    print("1. View Cataloged Books")
+    print("2. Add New Book Record")
+    print("3. View Unique Library Categories")
+    print("4. Add Category to Student Wishlist")
+    print("5. Run Category Gap Analysis")
+    print("6. Exit")
+
+    choice = input("\nEnter your choice (1-6): ").strip()
+
+    if choice == '1':
+        print("\n--- Current Library Catalog (Fixed Records) ---")
+        # Display all fixed book records using tuple unpacking
+        for index, (title, author, year, category) in enumerate(books, start=1):
+            print(f'{index}. "{title}" by {author} ({year}) | Genre: {category}')
+        print(f"Total Books: {len(books)}")
+
+    elif choice == '2':
+        print("\n--- Add New Book Record ---")
+        title = input("Enter book title: ").strip()
+        author = input("Enter author name: ").strip()
+        year = input("Enter publication year: ").strip()
+        category = input("Enter category/genre: ").strip()
+
+        # Store as an immutable tuple and update set
+        new_book = (title, author, year, category)
+        books.append(new_book)
+        library_categories.add(category)
+
+        print(f'\n[SUCCESS] "{title}" added as an immutable catalog record.')
+        print(f'[INFO] Category set updated with: "{category}"')
+
+    elif choice == '3':
+        print("\n--- Unique Categories Available in Library (Set) ---")
+        for category in sorted(library_categories):
+            print(f"- {category}")
+        print(f"Total Unique Genres: {len(library_categories)}")
+
+    elif choice == '4':
+        print("\n--- Add Category to Student Wishlist ---")
+        wish_category = input("Enter requested genre/category: ").strip()
+        student_wishlist.add(wish_category)
+        print(f'[SUCCESS] "{wish_category}" added to student demand set.')
+
+    elif choice == '5':
+        print("\n--- Category Gap Analysis (Set Operations) ---")
+        # Intersection: Categories both in library and requested by students
+        fulfilled = library_categories.intersection(student_wishlist)
+        # Difference: Requested by students but missing from library
+        missing_demand = student_wishlist.difference(library_categories)
+        # Union: All combined categories across library and wishlist
+        all_genres = library_categories.union(student_wishlist)
+
+        print(f"Library Holdings: {library_categories}")
+        print(f"Student Wishlist: {student_wishlist}")
+        print(f"Fulfilled Demand (Intersection): {fulfilled}")
+        print(f"Unmet Student Demand (Difference): {missing_demand}")
+        print(f"Total Combined Universe (Union): {all_genres}")
+
+    elif choice == '6':
+        print("\nExiting Library Book & Category Manager. Goodbye!")
+        break
+
+    else:
+        print("\n[ERROR] Invalid choice. Please enter a number between 1 and 6.")

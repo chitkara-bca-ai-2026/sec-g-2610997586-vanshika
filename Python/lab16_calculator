@@ -1,0 +1,120 @@
+
+
+def add(a, b):
+    return a + b
+
+def subtract(a, b):
+    return a - b
+
+def multiply(a, b):
+    return a * b
+
+def divide(a, b):
+    if b == 0:
+        return None
+    return a / b
+
+def modulus(a, b):
+    if b == 0:
+        return None
+    return a % b
+
+def power(base, exp=2):
+    return base ** exp
+
+def format_number(n):
+
+    if n == int(n):
+        return int(n)
+    return float(n)
+
+
+
+history = []
+
+print("========================================")
+print(" ENTERPRISE MODULAR UTILITY CALCULATOR")
+print("========================================")
+
+while True:
+    print("\nSelect an operation:")
+    print("1. Addition (+)")
+    print("2. Subtraction (-)")
+    print("3. Multiplication (*)")
+    print("4. Division (/)")
+    print("5. Modulus / Remainder (%)")
+    print("6. Power / Exponentiation (Default: Square)")
+    print("7. View Calculation History")
+    print("8. Exit")
+
+    choice = input("\nEnter your choice (1-8): ")
+
+    if choice == "8":
+        print("Goodbye!")
+        break
+
+    elif choice == "7":
+        print("\n--- Calculation History ---")
+        if len(history) == 0:
+            print("No calculations yet.")
+        else:
+            for item in history:
+                print(item)
+
+    elif choice in ["1", "2", "3", "4", "5"]:
+        a = float(input("Enter first number: "))
+        b = float(input("Enter second number: "))
+
+        if choice == "1":
+            ans = add(a, b)
+            text = f"{format_number(a)} + {format_number(b)} = {format_number(ans)}"
+            print(f"[RESULT] {text}")
+            history.append(text)
+
+        elif choice == "2":
+            ans = subtract(a, b)
+            text = f"{format_number(a)} - {format_number(b)} = {format_number(ans)}"
+            print(f"[RESULT] {text}")
+            history.append(text)
+
+        elif choice == "3":
+            ans = multiply(a, b)
+            text = f"{format_number(a)} * {format_number(b)} = {format_number(ans)}"
+            print(f"[RESULT] {text}")
+            history.append(text)
+
+        elif choice == "4":
+            ans = divide(a, b)
+            if ans == None:
+                print("Error: Cannot divide by zero.")
+            else:
+                text = f"{format_number(a)} / {format_number(b)} = {format_number(ans)}"
+                print(f"[RESULT] {text}")
+                history.append(text)
+
+        elif choice == "5":
+            ans = modulus(a, b)
+            if ans == None:
+                print("Error: Cannot divide by zero.")
+            else:
+                text = f"{format_number(a)} % {format_number(b)} = {format_number(ans)}"
+                print(f"[RESULT] {text}")
+                history.append(text)
+
+    elif choice == "6":
+        base = float(input("Enter base number: "))
+        exp_input = input("Enter exponent (or press Enter to square): ")
+
+        if exp_input == "":
+            ans = power(base) 
+            text = f"{format_number(base)} ^ 2 = {format_number(ans)}"
+        else:
+            exp = float(exp_input)
+            ans = power(base, exp)
+            text = f"{format_number(base)} ^ {format_number(exp)} = {format_number(ans)}"
+
+        print(f"[RESULT] {text}")
+        history.append(text)
+
+    else:
+        print("Invalid choice! Please enter a number from 1 to 8.")
